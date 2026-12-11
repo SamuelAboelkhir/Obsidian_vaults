@@ -104,7 +104,7 @@ temperatureInt := int64(temperatureFloat)
 mileage, company := 80276, "Toyota"
 ```
 ## Constants
-- Constants are also unable of using the walrus operator
+- Constants are also unable to use the walrus operator
 ```Go
 const pi = 3.14159
 ```
@@ -129,6 +129,12 @@ s := fmt.Sprintf("I am %v years old", "way too many")
 - There are 2 main takeaways:
 	1. When you need to work with individual characters in a string, you should use the `rune` type. It breaks strings up into their individual characters, which can be more than one byte long.
 	2. We can include a wide variety of Unicode characters in our strings, such as emojis and Chinese characters, and Go will handle them just fine.
+## Strings as a byte array
+- To have finer control over a string-for example to change a specific character within-it's best to convert it into a byte array first
+```Go
+word := []byte("Hello")
+word[1] = 'i' // Note that the char must be a rune and not a string literal, which is done by using single quotes
+```
 # Conditionals
 - I don't know why, like seriously I don't know why, but Go conditionals, do not use _parentheses_ around conditions. Why????
 ```Go
@@ -951,6 +957,49 @@ for CONDITION {
   // do some stuff while CONDITION is true
 }
 ```
+
+## Labelled break
+- Courtesy of the Go docs [https://go.dev/ref/spec#Break_statements](https://go.dev/ref/spec#Break_statements)
+- There are many more statements to go over too
+
+A "break" statement terminates execution of the innermost ["for"](https://go.dev/ref/spec#For_statements), ["switch"](https://go.dev/ref/spec#Switch_statements), or ["select"](https://go.dev/ref/spec#Select_statements) statement within the same function.
+
+BreakStmt = "break" [ [Label](https://go.dev/ref/spec#Label) ] .
+
+If there is a label, it must be that of an enclosing "for", "switch", or "select" statement, and that is the one whose execution terminates.
+```Go
+OuterLoop:
+	for i = 0; i < n; i++ {
+		for j = 0; j < m; j++ {
+			switch a[i][j] {
+			case nil:
+				state = Error
+				break OuterLoop
+			case item:
+				state = Found
+				break OuterLoop
+			}
+		}
+	}
+```
+### Continue statements[¶](https://go.dev/ref/spec#Continue_statements)
+
+A "continue" statement begins the next iteration of the innermost enclosing ["for" loop](https://go.dev/ref/spec#For_statements) by advancing control to the end of the loop block. The "for" loop must be within the same function.
+
+ContinueStmt = "continue" [ [Label](https://go.dev/ref/spec#Label) ] .
+
+If there is a label, it must be that of an enclosing "for" statement, and that is the one whose execution advances.
+```Go
+RowLoop:
+	for y, row := range rows {
+		for x, data := range row {
+			if data == endOfRow {
+				continue RowLoop
+			}
+			row[x] = data + bias(x, y)
+		}
+	}
+```
 # Slices in Go
 ## Arrays
 - Like C, these are fixed size groups of variables of the same type
@@ -1239,6 +1288,86 @@ if _, ok := names["Denna"]; !ok {
     // if the key doesn't exist yet,
     // append the name to the missingNames slice
     missingNames = append(missingNames, "Denna")
+}
+```
+
+## Extracting the keys of a map
+```Go
+package main
+
+import (
+    "fmt"
+    "maps"
+    "slices"
+)
+
+func main() {
+    fruitPrices := map[string]int{
+        "apple":  5,
+        "banana": 3,
+        "orange": 4,
+    }
+    
+    // We collect the iterator into a slice for display
+    keys := slices.Collect(maps.Keys(fruitPrices))
+    fmt.Println("Fruit keys:", keys)
+}
+```
+
+We can also range over the keys directly
+
+```Go
+package main
+
+import (
+    "fmt"
+    "maps"
+    "strings"
+)
+
+func main() {
+    userRoles := map[string]string{
+        "alice": "admin",
+        "bob":   "editor",
+        "eve":   "viewer",
+    }
+    
+    // We range over the iterator directly
+    for username := range maps.Keys(userRoles) {
+        fmt.Println("Processing user:", strings.ToUpper(username))
+    }
+}
+```
+
+We can also sort the keys
+
+```Go
+package main
+
+import (
+    "fmt"
+    "maps"
+    "slices"
+)
+
+func main() {
+    countryPopulations := map[string]int{
+        "China":  1439,
+        "India":  1380,
+        "USA":    331,
+        "Brazil": 213,
+    }
+    
+    // First, get the keys as a slice
+    countries := slices.Collect(maps.Keys(countryPopulations))
+    
+    // Then, sort the slice in place
+    slices.Sort(countries)
+    
+    fmt.Println("Countries sorted alphabetically:")
+    for _, country := range countries {
+        fmt.Println(country)
+    }
 }
 ```
 # Pointers
@@ -2133,6 +2262,122 @@ func main() {
 }
 ```
 - The name `T` is a variable name for the type parameter, which means, it could have been called anything, kinda like how the receiver in a struct method is conventionally the first character of the struct name
+## Generic Structs
+
+A [generic struct](https://go.dev/tour/generics/2) lets us reuse the same fields with different types:
+
+```go
+type batch[T any] struct {
+	items []T
+	owner string
+}
+```
+
+Just like a generic function, the struct declares a type parameter in square brackets. Here, `T` determines what goes in the `items` slice.
+
+To use the struct, supply a type argument:
+
+```go
+names := batch[string]{
+	items: []string{"Ada", "Grace"},
+	owner: "Elrond",
+}
+counts := batch[int]{
+	items: []int{100, 250, 500},
+	owner: "Elros",
+}
+```
+
+`names.items` is a `[]string`, and `counts.items` is a `[]int`. We wrote one definition, but Go still checks the types of the values we put in each batch. Trying to put an `int` in `names.items` won't compile.
+
+Unlike generic function calls, generic struct literals _need_ explicit type arguments: they can't be inferred. That said, the argument can be a type parameter that's already in scope. For example, inside a generic function, we can create a new `batch[T]`. Use `[]batch[T]` for a slice of batches (including as a return type).
+
+## Generic Methods
+
+You can also make [generic methods](https://go.dev/doc/go1.27#language) on non-generic structs in Go 1.27. Say we have this `repeater` struct:
+
+```go
+type repeater struct {
+	count int
+}
+```
+
+It has a `Repeat` method that creates a new slice with `count` instances of the given value:
+
+```go
+func (r repeater) Repeat[T any](value T) []T {
+	result := make([]T, r.count)
+	for i := range result {
+		result[i] = value
+	}
+	return result
+}
+```
+
+Now we can reuse it to create slices of different types:
+
+```go
+r := repeater{count: 3}
+
+fmt.Println(r.Repeat("Go"))
+// [Go Go Go]
+fmt.Println(r.Repeat(42))
+// [42 42 42]
+```
+
+The struct isn't generic, only the method is!
+
+## Generic Methods and Interfaces
+
+Our `repeater` repeats strings, so you'd expect it to satisfy this interface:
+
+```go
+type stringRepeater interface {
+	Repeat(string) []string
+}
+```
+
+Let's try it:
+
+```go
+r := repeater{count: 3}
+fmt.Println(r.Repeat("Go"))
+// [Go Go Go]
+
+var words stringRepeater = r 
+// doesn't compile
+```
+
+The call works, but the assignment doesn't! `Repeat[T any](T) []T` doesn't match `Repeat(string) []string`. Go infers type arguments for calls, not for implementing interfaces.
+
+### Fix the Type on the Struct
+
+Move the type parameter to the struct:
+
+```go
+type typedRepeater[T any] struct {
+	count int
+}
+
+func (r typedRepeater[T]) Repeat(value T) []T {
+	result := make([]T, r.count)
+	for i := range result {
+		result[i] = value
+	}
+	return result
+}
+```
+
+The receiver's `[T]` brings the struct's type parameter into scope. The method declares none of its own, so `typedRepeater[string]` has the required `Repeat(string) []string` method:
+
+```go
+var words stringRepeater = typedRepeater[string]{count: 3}
+fmt.Println(words.Repeat("Go"))
+// [Go Go Go]
+```
+
+An [interface](https://go.dev/ref/spec#Interface_types) can have type parameters too, but its methods can't declare their own.
+
 # Enums
 ## Lack of Enums
 - Go's type system is the least powerful thing about it, being closer to C than Rust or Typescript. As such, Go has no enums, sum types, tagged unions, etc...
@@ -2177,7 +2422,7 @@ sendNotification(convertedSendingCh, "hello")
 ```
 ## Iota
 - Iota is a keyword that creates a sequence of numbers
-- It tart at 0 and increment by 1 for each constant in a `const` block
+- It start at 0 and increment by 1 for each constant in a `const` block
 ```Go
 type sendingChannel int
 
@@ -2192,6 +2437,7 @@ const (
 # Files
 - We can interact with files in Go using the `os` package
 - Example interactions are:
+### Create a file
 ```Go
 // Create a file
 	dst, err := os.Create(assetDiskPath)
@@ -2221,7 +2467,9 @@ const (
 		respondWithError(w, http.StatusInternalServerError, "Failed to reset file pointer", err)
 		return
 	}
-	
+```
+### Reading from a file
+```Go
 // Read file
 	fastEncodedVideo, err := os.Open(fastEncodedVideoPath)
 	if err != nil {

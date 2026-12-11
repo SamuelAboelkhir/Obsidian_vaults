@@ -413,6 +413,48 @@ CREATE TABLE users_countries (
 3. Avoid duplicate data
 4. Avoid storing data that is completely dependent on other data. Instead, compute it on the fly when you need it.
 5. Keep your schema as simple as you can. Optimize for a normalized database first. Only denormalize for speed's sake when you start to run into performance problems.
+# Primary Keys
+
+Up until now, a table's primary key has only been one column. But we need to expand the definition of a primary key to allow for a _combination of columns_ (or a [composite key](https://en.wikipedia.org/wiki/Composite_key)) to be used to identify the records of a table.
+
+In the many-to-many joining table `products_suppliers`, we used `UNIQUE (product_id, supplier_id)` to prevent duplicate pairs of IDs. We can instead declare that pair as the table's primary key:
+
+```sql
+CREATE TABLE products_suppliers (
+  product_id INTEGER NOT NULL,
+  supplier_id INTEGER NOT NULL,
+  PRIMARY KEY (product_id, supplier_id)
+);
+```
+
+Neither ID has to be unique on its own, but their combination must be. We explicitly add `NOT NULL` because SQLite allows `NULL` values in composite primary keys on ordinary tables.
+
+## Candidate Keys
+
+In some tables, it may be possible to use columns other than the primary key to uniquely identify each record. Each possible _minimal_ means of uniquely identifying records is known as a [candidate key](https://en.wikipedia.org/wiki/Candidate_key). The primary key is a candidate key, but there may be others.
+
+**When applying database normalization, we have to consider every candidate key.**
+
+Take a `users` table with `id` and `email` columns:
+
+```sql
+CREATE TABLE users (id INTEGER PRIMARY KEY, email TEXT UNIQUE NOT NULL, full_name TEXT);
+```
+
+Both primary key `id` and unique `email` are candidate keys because they can be used to identify each row.
+
+# Functional Dependencies
+
+If a column's value is determined by one or more other columns, then that forms a [functional dependency](https://en.wikipedia.org/wiki/Functional_dependency).
+
+|employee_name|department_id|department_name|
+|---|---|---|
+|Lane|10|Accounting|
+|Daniel|10|Accounting|
+|Allan|20|Marketing|
+
+Here, `department_id` determines `department_name`. The data that "department 10 is Accounting" is _duplicated_ in the first and second rows. This _data redundancy_ is why data normalization cares about dependencies between columns.
+
 # Joins
 - Joins allow us to utilize the relations that we set up between tables
 #### Inner Join

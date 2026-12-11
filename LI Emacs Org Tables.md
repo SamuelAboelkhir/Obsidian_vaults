@@ -30,19 +30,15 @@ source: "https://github.com/james-stoup/org-mode-table-tutorial"
 
 ## Welcome to Table Madness
 
-[](#welcome-to-table-madness)
-
 Understanding Org Tables can be one of the more frustrating parts of advanced Org Mode usage. The concepts seem simple, but applying them to produce useful results can often be quite challenging. The devil, as they say, is in the details. The official documentation is often a bit hard to understand and teasing out complex behavior from the core rules can often leave less experienced users giving up in frustration. To make using tables easier I've created this tutorial, which serves as a huge cheat sheet for the most common operations as well as a reference for more complex formulas.
 
 ## Org Table Basics
 
-[](#org-table-basics)
 
 If you haven't already, check out the [offical Org Mode Tables documentation](https://orgmode.org/worg/org-tutorials/tables.html) to get a good overview of how tables work.
 
 ## Identifying Table Cells
 
-[](#identifying-table-cells)
 
 Org mode uses the `@` symbol to denote rows and the `$` symbol to denote columns. As you see here:
 
@@ -56,7 +52,6 @@ Remember this notation, it will be everywhere in this tutorial.
 
 ## Creating Formulas
 
-[](#creating-formulas)
 
 Create a formula by adding `#+TBLFM: <insert formula here>` to the end of any table.
 
@@ -75,13 +70,11 @@ This is as simple as an example as you will find. No headers, no complex functio
 
 ## Common Tasks
 
-[](#common-tasks)
 
 There are quite a few common functions that your average user will frequently need. Numbering a list, summing up a column of numbers, etc. This section provides tables, formulas, and explanations as we walk through how to achieve the desired results.
 
 ## Auto Incrementing
 
-[](#auto-incrementing)
 
 Let's assume that you are keeping track of books you wish to read in a table. You want to record the book's name, whether or not you've read it, and you want a running count of the books in the table. Of course you could manually enter 1,2,3,etc. but that is tedious. A better way is to have a formula to automatically generate the indexes.
 
@@ -134,7 +127,6 @@ This is looking better! The formula is smart enough to know that we don't want t
 
 ## Sorting By Column
 
-[](#sorting-by-column)
 
 It is often very useful to sort a table by a column. Take the table we have below. It contains a list of NFL QB stats.
 
@@ -177,7 +169,6 @@ The order is reversed because we want the most yards as the first record.
 
 ## Summing a Column
 
-[](#summing-a-column)
 
 You have started a side business going to estate sales, purchasing old items cheaply, and then reselling them for a profit. To keep track of your business you have started entering everything in a handy org table. Now you have sold five items and you want to see how your balance sheet looks. So, let's start by doing a vector sum on your costs to see how much you spent. Here is the obvious way to do do this:
 
@@ -318,8 +309,6 @@ Doesn't that look much better?
 
 ## Summing a Row
 
-[](#summing-a-row)
-
 Now that we know how to sum up column data we can move on to rows. Let's use the previous table of NFL QBs and calculate who had the most yards total.
 
 ```
@@ -396,8 +385,6 @@ However I'm putting each formula on a different line so you can easily see the r
 
 ## Using Horizontal Separators
 
-[](#using-horizontal-separators)
-
 Horizontal lines can make your table much easier to read but they have a hidden use as well. You can specify all of the values between the first and second lines using `@I..@II`. These are NOT Roman numerals, so you must put `IIIII` for the 5th horizontal line, not `V` which would be the correct Roman numeral. In the example below you have decided to host a party and are trying to tally up the costs of different types of expenses.
 
 ```
@@ -430,13 +417,9 @@ Horizontal lines can make your table much easier to read but they have a hidden 
 
 ## Sums, Averages, and Other Transforms
 
-[](#sums-averages-and-other-transforms)
-
 In previous sections all of the formulas were mostly addition combined with some built in operators to make referencing cells easier. In this section we are going to start using some of the math functions that come with org mode.
 
 ## Averages
-
-[](#averages)
 
 Here is a simple enough task. The field marked `AVERAGE GRADE` should contain an average of the 3 tests and the final exam grades. The `CLASS GRADE` is computed similarly but the final exam is now weighted in respect to the other grades. To generate the averages go to the first formula and execute `C-c C-c`. To generate the class grade, do the same thing on the second formula.
 
@@ -452,8 +435,6 @@ Here is a simple enough task. The field marked `AVERAGE GRADE` should contain an
 ```
 
 ## Mean, Median, and Standard Deviation
-
-[](#mean-median-and-standard-deviation)
 
 This example is trickier than the previous ones. Here we are are doing three different things in one formula. First, there are several math functions (such as `vsdev`) making their first appearance in this tutorial. Second, the output lines are being referenced with the `@>` operator. Each additional `>` references one more line above the last line. Thus `@>>>` should be read as "third line from the last line of the table". Finally, all four functions are executed at once because each is separated by a `::` operator.
 
@@ -481,13 +462,9 @@ There is an entire world of math libraries to discover in the Calc package, but 
 
 ## Trickery, Magic, and Other Hacks
 
-[](#trickery-magic-and-other-hacks)
-
 This is a collection of less used formulas that, while not used as frequently, are still quite helpful in the right circumstances.
 
 ## Formatting Numbers
-
-[](#formatting-numbers)
 
 Let's use this table again only now we are only going to look at the standard deviation.
 
@@ -532,8 +509,6 @@ It works for the output of `MEDIAN` as well. By adding `;%.3d` we get a padded v
 
 ## Clearing Cells and Random Values
 
-[](#clearing-cells-and-random-values)
-
 This table has three new formulas that combine for an interesting effect. Let's look at them one at a time.
 
 The first formula, `$1=0`, simply clears everything in the first column by setting each value to 0. This is useful because it allows us to easily reset these values to a base state. By itself this isn't very useful, but becomes invaluable when combined with the next function.
@@ -561,7 +536,6 @@ The third formula, `'(length'(@I..@II))`, simply counts all the records between 
 
 ## Empty Cells
 
-[](#empty-cells)
 
 Continuing with our theme of a teacher checking grades, look at this table of grades. Some of the students have missing work. We need a breakdown of which students have missing assignments and how many assignments are missing. This requires a bit more magic, but essentially we are looking for empty cells (`""`) and returning lists for each record. Then we count how many empty records were found, and set that number to the value in the `MISSING` column.
 
@@ -582,6 +556,5 @@ Continuing with our theme of a teacher checking grades, look at this table of gr
 
 ## Conclusion
 
-[](#conclusion)
 
 Congratulations, you are now a master manipulator of org tables. The world is your oyster. Go forth and live your best life, Excel free!

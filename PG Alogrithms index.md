@@ -7,6 +7,7 @@ MOC: Programming
 
 [[_0000 Home|Home]] | [[_0006 Programming MOC|Back to Programming MOC]]
 # All slides from udemy's JavaScript Algorithms and Data Structures Masterclass
+[[PG Algorithms main]]
 [[PG Time complexities of different data structures]]
 [[PG big-o notation]]
 [[PG big-o of arrays and objects]]

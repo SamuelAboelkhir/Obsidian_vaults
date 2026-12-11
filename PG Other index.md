@@ -15,6 +15,7 @@ MOC: Programming
 [[PG LSP]]
 [[PG CDN]]
 [[PG Cryptography]]
+[[PG Pub-Sub]]
 ## SQL
 [[PG SQL]]
 [[PG AI Discussion]]
@@ -39,3 +40,6 @@ MOC: Programming
 ### From the internet
 [[PG WebSocket and Its Difference from HTTP]]
 [[PG HTTP response status codes]]
+
+## AI
+[[PG AI Coding]]

@@ -77,8 +77,3 @@ source: "https://www.geeksforgeeks.org/dsa/time-complexities-of-different-data-s
 - [Time and Space Complexity of Bellman–Ford Algorithm](https://www.geeksforgeeks.org/dsa/time-and-space-complexity-of-bellman-ford-algorithm/)
 - [Time and Space Complexity of Dijkstra’s Algorithm](https://www.geeksforgeeks.org/dsa/time-and-space-complexity-of-dijkstras-algorithm/)
 - [Time and Space Complexity Analysis of Prim's Algorithm](https://www.geeksforgeeks.org/dsa/time-and-space-complexity-analysis-of-prims-algorithm/)
-  
-# All slides from udemy's JavaScript Algorithms and Data Structures Masterclass
-```dataview
-table from "AllSlidesPDF-JSAlgorithmsAndDataStructures-ColtSteele" sort file DESC 
-```

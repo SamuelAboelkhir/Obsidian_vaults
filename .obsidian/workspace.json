@@ -6,14 +6,20 @@
       {
         "id": "7a009a3f609bcaae",
         "type": "tabs",
-        "dimension": 84.65608465608466,
+        "dimension": 85.38663171690695,
         "children": [
           {
             "id": "a22acbddf938522b",
             "type": "leaf",
             "pane-relief:history-v1": {
-              "pos": 0,
+              "pos": 1,
               "stack": [
+                {
+                  "title": "SC Statistical Inference",
+                  "icon": "lucide-file",
+                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"SC Statistical Inference.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"SC Statistical Inference\"}",
+                  "eState": "{\"cursor\":{\"from\":{\"line\":245,\"ch\":18},\"to\":{\"line\":245,\"ch\":18}},\"scroll\":240.57028134561537}"
+                },
                 {
                   "state": "{}",
                   "eState": "{}"
@@ -41,17 +47,29 @@
             "id": "a49599a1ebfbbdcd",
             "type": "leaf",
             "pane-relief:history-v1": {
-              "pos": 1,
+              "pos": 0,
               "stack": [
-                {
-                  "title": "WR AS400 to ISAAC srouce codes report",
-                  "icon": "lucide-file",
-                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"WR AS400 to ISAAC srouce codes report.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"WR AS400 to ISAAC srouce codes report\"}",
-                  "eState": "{\"cursor\":{\"from\":{\"line\":960,\"ch\":0},\"to\":{\"line\":960,\"ch\":0}},\"scroll\":942.2567376408305}"
-                },
                 {
                   "state": "{}",
                   "eState": "{}"
+                },
+                {
+                  "title": "WR Projects index",
+                  "icon": "lucide-file",
+                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"WR Projects index.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"WR Projects index\"}",
+                  "eState": "{\"cursor\":{\"from\":{\"line\":0,\"ch\":0},\"to\":{\"line\":0,\"ch\":0}},\"scroll\":12.00878477977796}"
+                },
+                {
+                  "title": "WR Compass",
+                  "icon": "lucide-file",
+                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"WR Compass.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"WR Compass\"}",
+                  "eState": "{\"cursor\":{\"from\":{\"line\":0,\"ch\":0},\"to\":{\"line\":0,\"ch\":0}},\"scroll\":0}"
+                },
+                {
+                  "title": "WR Projects index",
+                  "icon": "lucide-file",
+                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"WR Projects index.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"WR Projects index\"}",
+                  "eState": "{\"cursor\":{\"from\":{\"line\":34,\"ch\":29},\"to\":{\"line\":34,\"ch\":29}},\"scroll\":0.26214009377190084}"
                 },
                 {
                   "title": "WR VA General Notes",
@@ -82,340 +100,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "WR Projects index.md",
+                "file": "WR VA ACTIVITIES.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "WR Projects index"
-            }
-          },
-          {
-            "id": "04bbca8d9c05d9cd",
-            "type": "leaf",
-            "pane-relief:history-v1": {
-              "pos": 0,
-              "stack": [
-                {
-                  "state": "{}",
-                  "eState": "{}"
-                },
-                {
-                  "title": "WR General Index",
-                  "icon": "lucide-file",
-                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"WR General Index.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"WR General Index\"}",
-                  "eState": "{\"cursor\":{\"from\":{\"line\":13,\"ch\":10},\"to\":{\"line\":13,\"ch\":10}},\"scroll\":0}"
-                },
-                {
-                  "title": "WR Project management",
-                  "icon": "lucide-file",
-                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"WR Project management.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"WR Project management\"}",
-                  "eState": "{\"cursor\":{\"from\":{\"line\":0,\"ch\":0},\"to\":{\"line\":0,\"ch\":0}},\"scroll\":0}"
-                },
-                {
-                  "title": "WR General Index",
-                  "icon": "lucide-file",
-                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"WR General Index.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"WR General Index\"}",
-                  "eState": "{\"cursor\":{\"from\":{\"line\":14,\"ch\":0},\"to\":{\"line\":14,\"ch\":0}}}"
-                },
-                {
-                  "title": "_0002 Work MOC",
-                  "icon": "lucide-file",
-                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"_0002 Work MOC.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"_0002 Work MOC\"}",
-                  "eState": "{\"cursor\":{\"from\":{\"line\":10,\"ch\":0},\"to\":{\"line\":10,\"ch\":0}},\"scroll\":0}"
-                },
-                {
-                  "title": "WR Projects index",
-                  "icon": "lucide-file",
-                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"WR Projects index.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"WR Projects index\"}",
-                  "eState": "{\"cursor\":{\"from\":{\"line\":0,\"ch\":0},\"to\":{\"line\":0,\"ch\":0}},\"scroll\":0.7676959970772236}"
-                },
-                {
-                  "title": "WR QMS re-structring",
-                  "icon": "lucide-file",
-                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"WR QMS re-structring.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"WR QMS re-structring\"}",
-                  "eState": "{\"cursor\":{\"from\":{\"line\":20,\"ch\":36},\"to\":{\"line\":20,\"ch\":36}},\"scroll\":0}"
-                },
-                {
-                  "title": "WR Projects index",
-                  "icon": "lucide-file",
-                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"WR Projects index.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"WR Projects index\"}",
-                  "eState": "{\"cursor\":{\"from\":{\"line\":15,\"ch\":19},\"to\":{\"line\":15,\"ch\":19}},\"scroll\":0.7676959970772236}"
-                },
-                {
-                  "title": "WR VA General Notes",
-                  "icon": "lucide-file",
-                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"WR VA General Notes.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"WR VA General Notes\"}",
-                  "eState": "{\"cursor\":{\"from\":{\"line\":0,\"ch\":0},\"to\":{\"line\":0,\"ch\":0}},\"scroll\":0.7676959970772236}"
-                },
-                {
-                  "title": "WR Projects index",
-                  "icon": "lucide-file",
-                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"WR Projects index.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"WR Projects index\"}",
-                  "eState": "{\"cursor\":{\"from\":{\"line\":0,\"ch\":0},\"to\":{\"line\":0,\"ch\":0}},\"scroll\":0.7583180829730132}"
-                },
-                {
-                  "title": "_0002 Work MOC",
-                  "icon": "lucide-file",
-                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"_0002 Work MOC.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"_0002 Work MOC\"}",
-                  "eState": "{\"cursor\":{\"from\":{\"line\":0,\"ch\":0},\"to\":{\"line\":0,\"ch\":0}},\"scroll\":0}"
-                },
-                {
-                  "title": "WR General Index",
-                  "icon": "lucide-file",
-                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"WR General Index.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"WR General Index\"}",
-                  "eState": "{\"cursor\":{\"from\":{\"line\":0,\"ch\":0},\"to\":{\"line\":0,\"ch\":0}}}"
-                },
-                {
-                  "title": "_0002 Work MOC",
-                  "icon": "lucide-file",
-                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"_0002 Work MOC.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"_0002 Work MOC\"}",
-                  "eState": "{\"cursor\":{\"from\":{\"line\":0,\"ch\":0},\"to\":{\"line\":0,\"ch\":0}},\"scroll\":0}"
-                },
-                {
-                  "title": "WR Projects index",
-                  "icon": "lucide-file",
-                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"WR Projects index.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"WR Projects index\"}",
-                  "eState": "{\"cursor\":{\"from\":{\"line\":7,\"ch\":0},\"to\":{\"line\":7,\"ch\":0}},\"scroll\":0.8883194668492783}"
-                },
-                {
-                  "title": "WR VA General Notes",
-                  "icon": "lucide-file",
-                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"WR VA General Notes.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"WR VA General Notes\"}",
-                  "eState": "{\"cursor\":{\"from\":{\"line\":0,\"ch\":0},\"to\":{\"line\":0,\"ch\":0}},\"scroll\":0.8275796496256579}"
-                },
-                {
-                  "title": "WR Projects index",
-                  "icon": "lucide-file",
-                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"WR Projects index.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"WR Projects index\"}",
-                  "eState": "{\"cursor\":{\"from\":{\"line\":0,\"ch\":0},\"to\":{\"line\":0,\"ch\":0}},\"scroll\":5.19245261464265}"
-                },
-                {
-                  "title": "WR Intranet",
-                  "icon": "lucide-file",
-                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"WR Intranet.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"WR Intranet\"}",
-                  "eState": "{\"cursor\":{\"from\":{\"line\":19,\"ch\":27},\"to\":{\"line\":19,\"ch\":27}}}"
-                },
-                {
-                  "title": "WR Projects index",
-                  "icon": "lucide-file",
-                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"WR Projects index.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"WR Projects index\"}",
-                  "eState": "{\"cursor\":{\"from\":{\"line\":10,\"ch\":14},\"to\":{\"line\":10,\"ch\":14}},\"scroll\":0}"
-                },
-                {
-                  "title": "_0002 Work MOC",
-                  "icon": "lucide-file",
-                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"_0002 Work MOC.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"_0002 Work MOC\"}",
-                  "eState": "{\"cursor\":{\"from\":{\"line\":0,\"ch\":0},\"to\":{\"line\":0,\"ch\":0}},\"scroll\":0}"
-                },
-                {
-                  "title": "WR VA General Notes",
-                  "icon": "lucide-file",
-                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"WR VA General Notes.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"WR VA General Notes\"}",
-                  "eState": "{\"cursor\":{\"from\":{\"line\":0,\"ch\":0},\"to\":{\"line\":0,\"ch\":0}},\"scroll\":0.8288788839973643}"
-                },
-                {
-                  "title": "WR Projects index",
-                  "icon": "lucide-file",
-                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"WR Projects index.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"WR Projects index\"}",
-                  "eState": "{\"cursor\":{\"from\":{\"line\":0,\"ch\":0},\"to\":{\"line\":0,\"ch\":0}},\"scroll\":0.8823529411764706}"
-                },
-                {
-                  "title": "_0002 Work MOC",
-                  "icon": "lucide-file",
-                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"_0002 Work MOC.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"_0002 Work MOC\"}",
-                  "eState": "{\"cursor\":{\"from\":{\"line\":0,\"ch\":0},\"to\":{\"line\":0,\"ch\":0}}}"
-                }
-              ]
-            },
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "WR AI Fluency Courses.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "WR AI Fluency Courses"
-            }
-          },
-          {
-            "id": "26ec0eb41e0ee5a7",
-            "type": "leaf",
-            "pane-relief:history-v1": {
-              "pos": 1,
-              "stack": [
-                {
-                  "title": "SC Getting and Cleaning Data",
-                  "icon": "lucide-file",
-                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"SC Getting and Cleaning Data.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"SC Getting and Cleaning Data\"}",
-                  "eState": "{\"cursor\":{\"from\":{\"line\":0,\"ch\":0},\"to\":{\"line\":0,\"ch\":0}},\"scroll\":0.7676959970772236}"
-                },
-                {
-                  "state": "{}",
-                  "eState": "{}"
-                },
-                {
-                  "title": "image.0EZQW3",
-                  "icon": "lucide-image",
-                  "state": "{\"type\":\"image\",\"state\":{\"file\":\"assets/Chemistry/image.0EZQW3.png\"},\"icon\":\"lucide-image\",\"title\":\"image.0EZQW3\"}",
-                  "eState": "{}"
-                },
-                {
-                  "title": "Pasted image 20261010171030",
-                  "icon": "lucide-image",
-                  "state": "{\"type\":\"image\",\"state\":{\"file\":\"assets/Chemistry/Pasted image 20261010171030.png\"},\"icon\":\"lucide-image\",\"title\":\"Pasted image 20261010171030\"}",
-                  "eState": "{}"
-                },
-                {
-                  "title": "Drawing 2026-03-24 19.17.21.excalidraw",
-                  "icon": "excalidraw-icon",
-                  "state": "{\"type\":\"excalidraw\",\"state\":{\"file\":\"Excalidraw/Drawing 2026-03-24 19.17.21.excalidraw.md\"},\"icon\":\"excalidraw-icon\",\"title\":\"Drawing 2026-03-24 19.17.21.excalidraw\"}",
-                  "eState": "{}"
-                },
-                {
-                  "title": "Drawing 2026-09-10 18.54.26.excalidraw",
-                  "icon": "excalidraw-icon",
-                  "state": "{\"type\":\"excalidraw\",\"state\":{\"file\":\"Excalidraw/Drawing 2026-09-10 18.54.26.excalidraw.md\"},\"icon\":\"excalidraw-icon\",\"title\":\"Drawing 2026-09-10 18.54.26.excalidraw\"}",
-                  "eState": "{}"
-                },
-                {
-                  "title": "Drawing 2026-03-24 19.17.21.excalidraw",
-                  "icon": "excalidraw-icon",
-                  "state": "{\"type\":\"excalidraw\",\"state\":{\"file\":\"Excalidraw/Drawing 2026-03-24 19.17.21.excalidraw.md\"},\"icon\":\"excalidraw-icon\",\"title\":\"Drawing 2026-03-24 19.17.21.excalidraw\"}",
-                  "eState": "{}"
-                },
-                {
-                  "title": "Drawing 2026-09-10 18.54.26.excalidraw",
-                  "icon": "excalidraw-icon",
-                  "state": "{\"type\":\"excalidraw\",\"state\":{\"file\":\"Excalidraw/Drawing 2026-09-10 18.54.26.excalidraw.md\"},\"icon\":\"excalidraw-icon\",\"title\":\"Drawing 2026-09-10 18.54.26.excalidraw\"}",
-                  "eState": "{}"
-                },
-                {
-                  "title": "Drawing 2026-06-19 19.17.27.excalidraw",
-                  "icon": "excalidraw-icon",
-                  "state": "{\"type\":\"excalidraw\",\"state\":{\"file\":\"Excalidraw/Drawing 2026-06-19 19.17.27.excalidraw.md\"},\"icon\":\"excalidraw-icon\",\"title\":\"Drawing 2026-06-19 19.17.27.excalidraw\"}",
-                  "eState": "{}"
-                }
-              ]
-            },
-            "state": {
-              "type": "excalidraw",
-              "state": {
-                "file": "Excalidraw/Drawing 2025-11-29 20.06.40.excalidraw.md"
-              },
-              "icon": "excalidraw-icon",
-              "title": "Drawing 2025-11-29 20.06.40.excalidraw"
-            }
-          },
-          {
-            "id": "25ac7c2c649f1c74",
-            "type": "leaf",
-            "pane-relief:history-v1": {
-              "pos": 0,
-              "stack": [
-                {
-                  "state": "{}",
-                  "eState": "{}"
-                }
-              ]
-            },
-            "state": {
-              "type": "excalidraw",
-              "state": {
-                "file": "Excalidraw/Drawing 2025-11-29 20.06.40.excalidraw.restored_0.md"
-              },
-              "icon": "excalidraw-icon",
-              "title": "Drawing 2025-11-29 20.06.40.excalidraw.restored_0"
-            }
-          },
-          {
-            "id": "a9dfc09beb9f6b35",
-            "type": "leaf",
-            "pane-relief:history-v1": {
-              "pos": 0,
-              "stack": [
-                {
-                  "state": "{}",
-                  "eState": "{}"
-                },
-                {
-                  "title": "SC Chemistry index",
-                  "icon": "lucide-file",
-                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"SC Chemistry index.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"SC Chemistry index\"}",
-                  "eState": "{\"cursor\":{\"from\":{\"line\":11,\"ch\":21},\"to\":{\"line\":11,\"ch\":21}}}"
-                },
-                {
-                  "title": "SC Bonding & Structure",
-                  "icon": "lucide-file",
-                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"SC Bonding & Structure.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"SC Bonding & Structure\"}",
-                  "eState": "{\"cursor\":{\"from\":{\"line\":82,\"ch\":36},\"to\":{\"line\":82,\"ch\":36}},\"scroll\":0}"
-                },
-                {
-                  "title": "PG Java",
-                  "icon": "lucide-file",
-                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"PG Java.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"PG Java\"}",
-                  "eState": "{\"cursor\":{\"from\":{\"line\":0,\"ch\":0},\"to\":{\"line\":0,\"ch\":0}},\"scroll\":0}"
-                },
-                {
-                  "title": "PG Java index",
-                  "icon": "lucide-file",
-                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"PG Java index.md\",\"mode\":\"preview\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"PG Java index\"}",
-                  "eState": "{}"
-                },
-                {
-                  "title": "_0006 Programming MOC",
-                  "icon": "lucide-file",
-                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"_0006 Programming MOC.md\",\"mode\":\"preview\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"_0006 Programming MOC\"}",
-                  "eState": "{}"
-                },
-                {
-                  "title": "PG Templ",
-                  "icon": "lucide-file",
-                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"PG Templ.md\",\"mode\":\"preview\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"PG Templ\"}",
-                  "eState": "{}"
-                },
-                {
-                  "title": "PG Go index",
-                  "icon": "lucide-file",
-                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"PG Go index.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"PG Go index\"}",
-                  "eState": "{\"cursor\":{\"from\":{\"line\":0,\"ch\":0},\"to\":{\"line\":0,\"ch\":0}},\"scroll\":0}"
-                },
-                {
-                  "title": "PG Go http server",
-                  "icon": "lucide-file",
-                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"PG Go http server.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"PG Go http server\"}",
-                  "eState": "{\"cursor\":{\"from\":{\"line\":0,\"ch\":0},\"to\":{\"line\":0,\"ch\":0}},\"scroll\":0.760769609813283}"
-                },
-                {
-                  "title": "PG Templ",
-                  "icon": "lucide-file",
-                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"PG Templ.md\",\"mode\":\"preview\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"PG Templ\"}",
-                  "eState": "{\"scroll\":191.4007085755814}"
-                },
-                {
-                  "title": "PG Go index",
-                  "icon": "lucide-file",
-                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"PG Go index.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"PG Go index\"}",
-                  "eState": "{\"cursor\":{\"from\":{\"line\":13,\"ch\":7},\"to\":{\"line\":13,\"ch\":7}}}"
-                },
-                {
-                  "title": "PG Go http server",
-                  "icon": "lucide-file",
-                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"PG Go http server.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"PG Go http server\"}",
-                  "eState": "{\"cursor\":{\"from\":{\"line\":398,\"ch\":18},\"to\":{\"line\":398,\"ch\":18}},\"scroll\":0}"
-                }
-              ]
-            },
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "SC Isomerism.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "SC Isomerism"
+              "title": "WR VA ACTIVITIES"
             }
           },
           {
@@ -451,6 +141,47 @@
               },
               "icon": "lucide-file",
               "title": "SC Periodic Table"
+            }
+          },
+          {
+            "id": "26799cef9a46a34c",
+            "type": "leaf",
+            "pane-relief:history-v1": {
+              "pos": 0,
+              "stack": [
+                {
+                  "state": "{}",
+                  "eState": "{}"
+                },
+                {
+                  "title": "SC Datascience index",
+                  "icon": "lucide-file",
+                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"SC Datascience index.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"SC Datascience index\"}",
+                  "eState": "{\"cursor\":{\"from\":{\"line\":0,\"ch\":0},\"to\":{\"line\":0,\"ch\":0}},\"scroll\":0}"
+                },
+                {
+                  "title": "_0004 Sciences MOC",
+                  "icon": "lucide-file",
+                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"_0004 Sciences MOC.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"_0004 Sciences MOC\"}",
+                  "eState": "{\"cursor\":{\"from\":{\"line\":0,\"ch\":0},\"to\":{\"line\":0,\"ch\":0}}}"
+                },
+                {
+                  "title": "SC Chemistry index",
+                  "icon": "lucide-file",
+                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"SC Chemistry index.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"SC Chemistry index\"}",
+                  "eState": "{\"cursor\":{\"from\":{\"line\":0,\"ch\":0},\"to\":{\"line\":0,\"ch\":0}}}"
+                }
+              ]
+            },
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "SC Getting and Cleaning Data.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "SC Getting and Cleaning Data"
             }
           },
           {
@@ -652,12 +383,24 @@
             "id": "52cf085e77ac6b48",
             "type": "leaf",
             "pane-relief:history-v1": {
-              "pos": 1,
+              "pos": 3,
               "stack": [
                 {
-                  "title": "Pasted image 20261114221030",
+                  "title": "Pasted image 20261209113804",
                   "icon": "lucide-image",
-                  "state": "{\"type\":\"image\",\"state\":{\"file\":\"assets/Math/Pasted image 20261114221030.png\"},\"icon\":\"lucide-image\",\"title\":\"Pasted image 20261114221030\"}",
+                  "state": "{\"type\":\"image\",\"state\":{\"file\":\"assets/Computer sciences/Pasted image 20261209113804.png\"},\"icon\":\"lucide-image\",\"title\":\"Pasted image 20261209113804\"}",
+                  "eState": "{}"
+                },
+                {
+                  "title": "Pasted image 20261209113740",
+                  "icon": "lucide-image",
+                  "state": "{\"type\":\"image\",\"state\":{\"file\":\"assets/Computer sciences/Pasted image 20261209113740.png\"},\"icon\":\"lucide-image\",\"title\":\"Pasted image 20261209113740\"}",
+                  "eState": "{}"
+                },
+                {
+                  "title": "Pasted image 20261209113725",
+                  "icon": "lucide-image",
+                  "state": "{\"type\":\"image\",\"state\":{\"file\":\"assets/Computer sciences/Pasted image 20261209113725.png\"},\"icon\":\"lucide-image\",\"title\":\"Pasted image 20261209113725\"}",
                   "eState": "{}"
                 },
                 {
@@ -665,10 +408,40 @@
                   "eState": "{}"
                 },
                 {
+                  "title": "Drawing 2025-11-29 20.06.40.excalidraw.restored",
+                  "icon": "excalidraw-icon",
+                  "state": "{\"type\":\"excalidraw\",\"state\":{\"file\":\"Excalidraw/Drawing 2025-11-29 20.06.40.excalidraw.restored.md\"},\"icon\":\"excalidraw-icon\",\"title\":\"Drawing 2025-11-29 20.06.40.excalidraw.restored\"}",
+                  "eState": "{}"
+                },
+                {
+                  "title": "Drawing 2026-01-27 14.41.39.excalidraw",
+                  "icon": "excalidraw-icon",
+                  "state": "{\"type\":\"excalidraw\",\"state\":{\"file\":\"Excalidraw/Drawing 2026-01-27 14.41.39.excalidraw.md\"},\"icon\":\"excalidraw-icon\",\"title\":\"Drawing 2026-01-27 14.41.39.excalidraw\"}",
+                  "eState": "{}"
+                },
+                {
+                  "title": "Drawing 2026-06-19 19.17.27.excalidraw",
+                  "icon": "excalidraw-icon",
+                  "state": "{\"type\":\"excalidraw\",\"state\":{\"file\":\"Excalidraw/Drawing 2026-06-19 19.17.27.excalidraw.md\"},\"icon\":\"excalidraw-icon\",\"title\":\"Drawing 2026-06-19 19.17.27.excalidraw\"}",
+                  "eState": "{}"
+                },
+                {
+                  "title": "Drawing 2026-03-24 19.17.21.excalidraw",
+                  "icon": "excalidraw-icon",
+                  "state": "{\"type\":\"excalidraw\",\"state\":{\"file\":\"Excalidraw/Drawing 2026-03-24 19.17.21.excalidraw.md\"},\"icon\":\"excalidraw-icon\",\"title\":\"Drawing 2026-03-24 19.17.21.excalidraw\"}",
+                  "eState": "{}"
+                },
+                {
+                  "title": "SC Algebra Functions & Applications",
+                  "icon": "lucide-file",
+                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"SC Algebra Functions & Applications.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"SC Algebra Functions & Applications\"}",
+                  "eState": "{\"cursor\":{\"from\":{\"line\":93,\"ch\":0},\"to\":{\"line\":93,\"ch\":0}},\"scroll\":73.61666681232596}"
+                },
+                {
                   "title": "SC Mathematics index",
                   "icon": "lucide-file",
                   "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"SC Mathematics index.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"SC Mathematics index\"}",
-                  "eState": "{\"cursor\":{\"from\":{\"line\":0,\"ch\":0},\"to\":{\"line\":0,\"ch\":0}}}"
+                  "eState": "{\"cursor\":{\"from\":{\"line\":7,\"ch\":39},\"to\":{\"line\":7,\"ch\":39}},\"scroll\":0}"
                 },
                 {
                   "title": "_0004 Sciences MOC",
@@ -715,18 +488,187 @@
               ]
             },
             "state": {
+              "type": "excalidraw",
+              "state": {
+                "file": "Excalidraw/Drawing 2025-11-29 20.06.40.excalidraw.md"
+              },
+              "icon": "excalidraw-icon",
+              "title": "Drawing 2025-11-29 20.06.40.excalidraw"
+            }
+          },
+          {
+            "id": "351af84df4357dc2",
+            "type": "leaf",
+            "pane-relief:history-v1": {
+              "pos": 1,
+              "stack": [
+                {
+                  "title": "Pasted image 20261207013618",
+                  "icon": "lucide-image",
+                  "state": "{\"type\":\"image\",\"state\":{\"file\":\"assets/Math/Pasted image 20261207013618.png\"},\"icon\":\"lucide-image\",\"title\":\"Pasted image 20261207013618\"}",
+                  "eState": "{}"
+                },
+                {
+                  "state": "{}",
+                  "eState": "{}"
+                },
+                {
+                  "title": "SC Algebra Equations & Inequalities",
+                  "icon": "lucide-file",
+                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"SC Algebra Equations & Inequalities.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"SC Algebra Equations & Inequalities\"}",
+                  "eState": "{\"cursor\":{\"from\":{\"line\":536,\"ch\":51},\"to\":{\"line\":536,\"ch\":51}},\"scroll\":534.0576170521792}"
+                },
+                {
+                  "title": "SC Algebra Functions & Applications",
+                  "icon": "lucide-file",
+                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"SC Algebra Functions & Applications.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"SC Algebra Functions & Applications\"}",
+                  "eState": "{\"cursor\":{\"from\":{\"line\":232,\"ch\":3},\"to\":{\"line\":232,\"ch\":3}},\"scroll\":218.10857824490964}"
+                },
+                {
+                  "title": "SC Mathematics index",
+                  "icon": "lucide-file",
+                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"SC Mathematics index.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"SC Mathematics index\",\"popstate\":true}",
+                  "eState": "{\"cursor\":{\"from\":{\"line\":6,\"ch\":63},\"to\":{\"line\":6,\"ch\":63}},\"scroll\":0}"
+                },
+                {
+                  "title": "SC Algebra Equations & Inequalities",
+                  "icon": "lucide-file",
+                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"SC Algebra Equations & Inequalities.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"SC Algebra Equations & Inequalities\"}",
+                  "eState": "{\"cursor\":{\"from\":{\"line\":0,\"ch\":0},\"to\":{\"line\":0,\"ch\":0}},\"scroll\":0.7489716746943461}"
+                }
+              ]
+            },
+            "state": {
               "type": "markdown",
               "state": {
-                "file": "SC Algebra.md",
+                "file": "SC Algebra Functions & Applications.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "SC Algebra"
+              "title": "SC Algebra Functions & Applications"
             }
           },
           {
-            "id": "23c9e8446b732bfd",
+            "id": "724e44327c8a0e12",
+            "type": "leaf",
+            "pane-relief:history-v1": {
+              "pos": 2,
+              "stack": [
+                {
+                  "title": "Pasted image 20261207013618",
+                  "icon": "lucide-image",
+                  "state": "{\"type\":\"image\",\"state\":{\"file\":\"assets/Math/Pasted image 20261207013618.png\"},\"icon\":\"lucide-image\",\"title\":\"Pasted image 20261207013618\"}",
+                  "eState": "{}"
+                },
+                {
+                  "title": "SC Algebra Functions & Applications",
+                  "icon": "lucide-file",
+                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"SC Algebra Functions & Applications.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"SC Algebra Functions & Applications\"}",
+                  "eState": "{\"cursor\":{\"from\":{\"line\":333,\"ch\":0},\"to\":{\"line\":333,\"ch\":0}},\"scroll\":332.9212287028264}"
+                },
+                {
+                  "state": "{}",
+                  "eState": "{}"
+                },
+                {
+                  "title": "SC Algebra Functions & Applications",
+                  "icon": "lucide-file",
+                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"SC Algebra Functions & Applications.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"SC Algebra Functions & Applications\"}",
+                  "eState": "{\"cursor\":{\"from\":{\"line\":232,\"ch\":3},\"to\":{\"line\":232,\"ch\":3}},\"scroll\":218.10857824490964}"
+                },
+                {
+                  "title": "SC Mathematics index",
+                  "icon": "lucide-file",
+                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"SC Mathematics index.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"SC Mathematics index\",\"popstate\":true}",
+                  "eState": "{\"cursor\":{\"from\":{\"line\":6,\"ch\":63},\"to\":{\"line\":6,\"ch\":63}},\"scroll\":0}"
+                },
+                {
+                  "title": "SC Algebra Equations & Inequalities",
+                  "icon": "lucide-file",
+                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"SC Algebra Equations & Inequalities.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"SC Algebra Equations & Inequalities\"}",
+                  "eState": "{\"cursor\":{\"from\":{\"line\":0,\"ch\":0},\"to\":{\"line\":0,\"ch\":0}},\"scroll\":0.7489716746943461}"
+                }
+              ]
+            },
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "SC Algebra Equations & Inequalities.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "SC Algebra Equations & Inequalities"
+            }
+          },
+          {
+            "id": "b6060f9705a7b0b8",
+            "type": "leaf",
+            "pane-relief:history-v1": {
+              "pos": 1,
+              "stack": [
+                {
+                  "title": "Pasted image 20261127112725",
+                  "icon": "lucide-image",
+                  "state": "{\"type\":\"image\",\"state\":{\"file\":\"assets/Computer sciences/Pasted image 20261127112725.png\"},\"icon\":\"lucide-image\",\"title\":\"Pasted image 20261127112725\"}",
+                  "eState": "{}"
+                },
+                {
+                  "state": "{}",
+                  "eState": "{}"
+                },
+                {
+                  "title": "PG Other index",
+                  "icon": "lucide-file",
+                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"PG Other index.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"PG Other index\"}",
+                  "eState": "{\"cursor\":{\"from\":{\"line\":43,\"ch\":5},\"to\":{\"line\":43,\"ch\":5}},\"scroll\":18.3895588415756}"
+                },
+                {
+                  "title": "PG Pub-Sub",
+                  "icon": "lucide-file",
+                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"PG Pub-Sub.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"PG Pub-Sub\"}",
+                  "eState": "{\"cursor\":{\"from\":{\"line\":22,\"ch\":34},\"to\":{\"line\":22,\"ch\":34}},\"scroll\":0}"
+                },
+                {
+                  "title": "PG Other index",
+                  "icon": "lucide-file",
+                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"PG Other index.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"PG Other index\"}",
+                  "eState": "{\"cursor\":{\"from\":{\"line\":16,\"ch\":19},\"to\":{\"line\":16,\"ch\":19}},\"scroll\":0}"
+                },
+                {
+                  "title": "_0006 Programming MOC",
+                  "icon": "lucide-file",
+                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"_0006 Programming MOC.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"_0006 Programming MOC\"}",
+                  "eState": "{\"cursor\":{\"from\":{\"line\":0,\"ch\":0},\"to\":{\"line\":0,\"ch\":0}},\"scroll\":17.04263235463534}"
+                },
+                {
+                  "title": "PG Go index",
+                  "icon": "lucide-file",
+                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"PG Go index.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"PG Go index\"}",
+                  "eState": "{\"cursor\":{\"from\":{\"line\":0,\"ch\":0},\"to\":{\"line\":0,\"ch\":0}},\"scroll\":0}"
+                },
+                {
+                  "title": "PG Go Main",
+                  "icon": "lucide-file",
+                  "state": "{\"type\":\"markdown\",\"state\":{\"file\":\"PG Go Main.md\",\"mode\":\"source\",\"source\":false},\"icon\":\"lucide-file\",\"title\":\"PG Go Main\"}",
+                  "eState": "{\"cursor\":{\"from\":{\"line\":0,\"ch\":0},\"to\":{\"line\":0,\"ch\":0}},\"scroll\":0.7489716746943461}"
+                }
+              ]
+            },
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "PG AI Coding.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "PG AI Coding"
+            }
+          },
+          {
+            "id": "1fe48f2f7753e398",
             "type": "leaf",
             "pane-relief:history-v1": {
               "pos": 0,
@@ -740,44 +682,20 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "WR VA source codes analysis V1.md",
+                "file": "PG Pub-Sub.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "WR VA source codes analysis V1"
-            }
-          },
-          {
-            "id": "efa3972603954ff7",
-            "type": "leaf",
-            "pane-relief:history-v1": {
-              "pos": 0,
-              "stack": [
-                {
-                  "state": "{}",
-                  "eState": "{}"
-                }
-              ]
-            },
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "WR AS400 - ISAAC Data flow.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "WR AS400 - ISAAC Data flow"
+              "title": "PG Pub-Sub"
             }
           }
-        ],
-        "currentTab": 11
+        ]
       },
       {
         "id": "8e63b7d754490c17",
         "type": "split",
-        "dimension": 15.343915343915343,
+        "dimension": 14.613368283093052,
         "children": [
           {
             "id": "5345fe004c76117d",
@@ -799,7 +717,7 @@
                 "state": {
                   "type": "localgraph",
                   "state": {
-                    "file": "WR VA source codes analysis V1.md",
+                    "file": "WR VA General Notes.md",
                     "options": {
                       "collapse-filter": true,
                       "search": "",
@@ -900,7 +818,7 @@
                       "repelStrength": 10,
                       "linkStrength": 1,
                       "linkDistance": 250,
-                      "scale": 0.06145950913914,
+                      "scale": 0.08898927398495786,
                       "close": true
                     }
                   },
@@ -949,7 +867,7 @@
                 "state": {
                   "type": "outline",
                   "state": {
-                    "file": "WR VA source codes analysis V1.md",
+                    "file": "WR VA General Notes.md",
                     "followCursor": false,
                     "showSearch": false,
                     "searchQuery": ""
@@ -1070,7 +988,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 242.35571670532227
+    "width": 228.1757698059082
   },
   "right": {
     "id": "abf9a2f144801ffd",
@@ -1235,17 +1153,8 @@
             }
           },
           {
-            "id": "e55ec8757e66aad9",
+            "id": "a4e21b16b34e8ee2",
             "type": "leaf",
-            "pane-relief:history-v1": {
-              "pos": 0,
-              "stack": [
-                {
-                  "state": "{}",
-                  "eState": "{}"
-                }
-              ]
-            },
             "state": {
               "type": "system3-sync-status",
               "state": {},
@@ -1281,57 +1190,56 @@
       "tldraw:Create new tldrawing": false
     }
   },
-  "active": "23c9e8446b732bfd",
+  "active": "a22acbddf938522b",
   "ophidian:layout-settings": {
     "pane-relief:focus-lock": false
   },
   "lastOpenFiles": [
-    "WR AS400 - ISAAC Data flow.md",
-    "WR VA source codes analysis V1.md",
     "WR VA General Notes.md",
-    "WR Projects index.md",
-    "WR AS400 to ISAAC srouce codes report.md",
-    "WR AI Fluency Courses.md",
-    "WR Following a trip.md",
-    "WR VA ACTIVITIES.md",
-    "SC Algebra.md",
-    "WR VA onboarding meeting.md",
-    "PG Workflows.md",
-    "PG Other index.md",
-    "WR General Index.md",
-    "WR Overtime And Annuals.md",
-    "PG Python main.md",
-    "_0000 Home.md",
-    "WR VA WORKFLOWS.md",
-    "assets/Work/ai_fluency___quick_wins_with_ai.pdf",
-    "SC Statistical Inference.md",
-    "SC Datascience index.md",
-    "SC Exploratory Analysis.md",
-    "SC DataScience Note Dump.md",
-    "CYB Cybersecurity concepts.md",
     "Excalidraw/Drawing 2025-11-29 20.06.40.excalidraw.md",
-    "PG SQL.md",
-    "assets/Computer sciences/SQLJoins.jpeg",
-    "Excalidraw/Drawing 2025-11-29 20.06.40.excalidraw.restored_0.md",
-    "_0006 Programming MOC.md",
-    "Pasted image 20261115210159.png",
-    "Pasted image 20261115210145.png",
-    "assets/pdfs/SC Quick Review Chemistry-By-RidaSANHAJI.pdf · version 1.pdf",
-    "assets/Math/Pasted image 20261114221030.png",
-    "assets/Math/Pasted image 20261114221014.png",
-    "assets/Math/Pasted image 20261114215011.png",
-    "SC Algebra.html",
-    "assets/Math/Pasted image 20261114123903.png",
-    "assets/Work/ai_fluency___intro_to_prompts_handout.pdf",
-    "assets/Work/ai_fluency___terms_and_concepts_handout.pdf",
-    "assets/Work/ai_fluency___data_privacy_handout.pdf",
-    "assets/Work/ai_fluency___intro_to_generative_ai_handout.pdf",
-    "assets/Math/Pasted image 20261111231721.png",
-    "assets/Work/ai_for_technical_writers_handout.pdf",
-    "WR AI for technical writers.html",
-    "assets/Math/Pasted image 20261111003312.png",
-    "assets/Work/Pasted image 20261110162540.png",
-    "assets/Work",
+    "assets/Computer sciences/Pasted image 20261209113725.png",
+    "assets/Computer sciences/Pasted image 20261209113740.png",
+    "assets/Computer sciences/Pasted image 20261209113804.png",
+    "SC Algebra Functions & Applications.md",
+    "CYB Web Security.md",
+    "WR VA ACTIVITIES.md",
+    "WR Projects index.md",
+    "WR Compass.md",
+    "WR AS400 to ISAAC srouce codes report.md",
+    "_0000 Home.md",
+    "SC Algebra Equations & Inequalities.md",
+    "PG Pub-Sub.md",
+    "WR VA source codes analysis V1.md",
+    "WR AS400 - ISAAC Data flow.md",
+    "LI Emacs Org Tables.md",
+    "PG Go Main.md",
+    "assets/Computer sciences/go_module.png",
+    "PG AI Coding.md",
+    "SC Principles of Biochemistry.md",
+    "SC Chemistry.md",
+    "SC Getting and Cleaning Data.md",
+    "SC Periodic Table.md",
+    "WR Overtime And Annuals.md",
+    "WR VA Devops.md",
+    "file:/home/blackdovah/WorkProjects-e-sky/VA/va-ecosystem/docs/architecture/context.md",
+    "file:/home/blackdovah/WorkProjects-e-sky/VA/va-ecosystem/docs/architecture/containers.md",
+    "file:/home/blackdovah/WorkProjects-e-sky/VA/va-ecosystem/apps/fdr/docs/README.md",
+    "assets/Computer sciences/Pasted image 20261207110044.png",
+    "assets/Math/Pasted image 20261207013618.png",
+    "assets/Math/Pasted image 20261207013735.png",
+    "assets/Math/Pasted image 20261207013714.png",
+    "assets/Math/Pasted image 20261207013658.png",
+    "assets/Math/Pasted image 20261207013645.png",
+    "examples",
+    "AllSlidesPDF-JSAlgorithmsAndDataStructures-ColtSteele_NOTES/24-pdf-slides-heaps.pdf",
+    "AllSlidesPDF-JSAlgorithmsAndDataStructures-ColtSteele_NOTES/21-1-pdf-slides-stacks.pdf",
+    "AllSlidesPDF-JSAlgorithmsAndDataStructures-ColtSteele_NOTES/21-2-pdf-slides-queues.pdf",
+    "AllSlidesPDF-JSAlgorithmsAndDataStructures-ColtSteele_NOTES/22-23-pdf-slides-trees-and-tree-traversal.pdf",
+    "assets/Work/ai_fluency___legal_and_ethical_concerns_handout.pdf",
+    "assets/Work/ai_fluency___intro_to_reasoning_models_handout.pdf",
+    "assets/Work/ai_fluency_which_ai_to_choose_handout.pdf",
+    "PG Pub",
+    "Clippings",
     "WR Compass permissions canvas.canvas",
     "WR Bid.it Schema.canvas",
     "WR Church ERD.canvas",

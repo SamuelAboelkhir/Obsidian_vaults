@@ -23,14 +23,14 @@ Course: "https://www.coursera.org/specializations/algebra-elementary-to-advanced
 - There is another layer which I'm not getting into here, because the course didn't get into it, called complex numbers, which includes `i`, and `i^2` = -1
 ### Sets of numbers
 
-| Name               | Symbol | Description                                                                                                                                                                                                                                                                                          |
-| ------------------ | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Natural numbers    | ℕ      | The **counting** numbers, {1,2,3,…}{1,2,3,…}left brace, 1, comma, 2, comma, 3, comma, dots, right brace                                                                                                                                                                                              |
-| Whole numbers      | 𝕎     | The natural numbers, plus zero: {0,1,2,3,…}{0,1,2,3,…}left brace, 0, comma, 1, comma, 2, comma, 3, comma, dots, right brace                                                                                                                                                                          |
-| Integers           | ℤ      | All numbers that can be written without a fractional part, the natural numbers in addition to 000 and the negative numbers, {…−3,−2,−1,0,1,2,3,…}{…−3,−2,−1,0,1,2,3,…}left brace, dots, minus, 3, comma, minus, 2, comma, minus, 1, comma, 0, comma, 1, comma, 2, comma, 3, comma, dots, right brace |
-| Rational Numbers   | ℚ      | All numbers that can be written as a **ratio** or **quotient** of two integers, the integers in addition to all fractions                                                                                                                                                                            |
-| Irrational Numbers | none   | All number that cannot be written as a ratio of two integers. For example, π and ​$\sqrt2$ are irrational numbers.                                                                                                                                                                                   |
-| Real Numbers       | ℝ      | All numbers that are either rational or irrational.                                                                                                                                                                                                                                                  |
+| Name               | Symbol | Description                                                                                                                                     |
+| ------------------ | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Natural numbers    | ℕ      | The **counting** numbers, {1,2,3,…}                                                                                                             |
+| Whole numbers      | 𝕎     | The natural numbers, plus zero: {0,1,2,3,…}                                                                                                     |
+| Integers           | ℤ      | All numbers that can be written without a fractional part, the natural numbers in addition to 0 and the negative numbers, {…−3,−2,−1,0,1,2,3,…} |
+| Rational Numbers   | ℚ      | All numbers that can be written as a **ratio** or **quotient** of two integers, the integers in addition to all fractions                       |
+| Irrational Numbers | none   | All number that cannot be written as a ratio of two integers. For example, π and ​$\sqrt2$ are irrational numbers.                              |
+| Real Numbers       | ℝ      | All numbers that are either rational or irrational.                                                                                             |
 - **Note:** Sometimes, the natural numbers N are defined to include 0 as well as the positive counting numbers. Beginning with the count 0 rather than 1 is common especially in computer science. Since the definition is not unanimous, it is common in math to specify whether or not 0 is considered a natural number in context. _For the purposes of this course,_ 0 _is not included in the natural numbers_ N.
 
 ![[Pasted image 20261101004454.png|457]]
@@ -544,7 +544,7 @@ In latex, a systems of equation syntax can be written as
 
 The first style with `aligned` is known to be more generic and more appropriate for a system of equations, but it doesn't render quite right, while the `cases` syntax is meant for piecewise definitions, whatever that means. It renders better though
 
-A **system of linear equations** (in two variables)is a group of two or more linear equations involving the same variables.
+A **system of linear equations** (in two variables) is a group of two or more linear equations involving the same variables.
 
 For example,
 
@@ -740,6 +740,3 @@ The solution to the system of inequalities is is the area at the bottom of the p
 
 ![[Pasted image 20261115210159.png|277]]
 
-```desmos-graph
-
-```
