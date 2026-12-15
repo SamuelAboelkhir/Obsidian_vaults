@@ -7,42 +7,199 @@ Course: "https://www.boot.dev/courses/learn-memory-management-c"
 ---
 [[_0000 Home|Home]] | [[_0006 Programming MOC|Back to Programming MOC]] | [[PG C index|Back to index]]
 
-# C Basics
-## Program Structure
-- C programs require an entry point function
-```C
-#include <stdio.h>
-
+# Program Structure
+If you're familiar with [[PG Python main|Python]], its interpreter starts at the top of the file and works its way down. A `print()` at the top level just... prints. But in C, programs start by calling a function named `main`, and code only runs if `main` (eventually) calls it. Here's the simplest C program:
+```c
 int main() {
-    printf("Program in C! \n");
     return 0;
 }
 ```
-## Comments
-- Comments in C are written as follows
-```C
+1. [`int`](https://en.cppreference.com/w/c/language/arithmetic_types#Integer_types) is the `main` function's return type, short for "integer".
+2. `main` is the [entry point](https://en.cppreference.com/w/c/language/main_function) of every C program.
+3. The parentheses (`()`) hold the function's parameters, but `main` doesn't take any.
+4. The [function body](https://en.cppreference.com/w/c/language/function_definition) is enclosed in curly braces (`{ }`).
+5. [`return 0`](https://en.cppreference.com/w/c/language/return) returns `0` to the operating system. `0` is conventional for "success", and anything else is considered an error.
+6. The `;` terminates the [statement](https://en.cppreference.com/w/c/language/statements) (you'll see a lot of these).
+
+## Printing in C
+
+We print with the built-in [`printf`](https://en.cppreference.com/c/io/fprintf) function provided by the [`stdio.h`](https://www.ibm.com/docs/en/zos/2.4.0?topic=files-stdioh-standard-input-output) (standard input/output) library. To use it, we need to include the library in our file:
+
+```c
 #include <stdio.h>
-
-int main() {
-  /*
-    Sneklang is for nvim enjoyers
-    who want to write their own garbage
-    collectors instead of using off-the-shelf
-    solutions
-  */
-  printf("i use sneklang btw\n");
-  printf("i use nvim btw\n");
-  printf("i use arch btw\n");
-  return 0;
-}
-
-// or like this
 ```
-## Basic Types
-- C brandishes the following data types
-	- int
-	- char
-	- float
+
+We also want a [`\n`](https://en.wikipedia.org/wiki/Newline) at the end of any string we're printing so that any later output starts on a new line.
+
+> [!TIP] The `f` in `printf` stands for "print formatted".
+# Comments
+In C, there are two ways to write [comments](https://en.cppreference.com/w/c/comment), on a single line:
+
+```c
+// This is a single-line comment
+```
+
+or on multiple lines:
+
+```c
+/*
+This is a multi-line comment
+I can just keep adding lines
+and it will still be a comment
+*/
+```
+
+`/*` marks the start of a multi-line comment, and `*/` marks the end.
+
+# The Compilation Process
+
+Computers need [machine code](https://en.wikipedia.org/wiki/Machine_code). They don't understand English or even C. We need to convert our high-level (C) code into machine language, which is really just a set of instructions that some specific hardware can understand. In your case, your CPU.
+
+The C [compiler's](https://en.wikipedia.org/wiki/Compiler) job is to take C code and produce machine code, an `.exe` file on Windows or a standard executable on Mac/Linux.
+
+![[Pasted image 20261211234228.png|473]]
+
+## Two Kinds of Errors
+
+Loosely speaking, there are two kinds of errors in programming:
+
+1. **Compilation errors** happen when the code is compiled. They're the good kind: a program with a compiler error won't build, so it can't ship to production.
+2. **Runtime errors** happen while the program is running. They're worse because they can crash a program that's already in use.
+
+In the browser we compile and run in one step, so you'll see both kinds in the same output panel.
+
+# Compiler Errors
+
+This Python code prints "That's no moon." _before_ it crashes:
+
+```python
+print("That's no moon.")
+func_that_doesnt_exist("uh oh")
+print("It's a space station.")
+```
+
+But in C, the same mistake stops the program _before it can even run_. If there's a problem, the compiler tells us before the program even starts.
+
+Now... C doesn't tell us about all the possible ~~skill issues~~ problems that might arise in our program. But it does tell us about _some_ of them.
+# Basic Types
+- [`int`](https://en.cppreference.com/w/c/language/arithmetic_types#Integer_types) – An integer
+- [`float`](https://en.cppreference.com/w/c/language/arithmetic_types#Real_floating_types) – A floating point number
+- [`char`](https://en.cppreference.com/w/c/language/arithmetic_types#Character_types) – A _single_ character
+
+You've already seen `int` as the return type of the `main` entry-point function.
+
+When [declaring a variable](https://en.cppreference.com/w/c/language/declarations), specify its type before the name and before assigning a value:
+
+```c
+int age = 69;
+char first_initial = 'c';
+float weight = 192.2;
+```
+
+> [!TIP] In [C23](https://en.cppreference.com/w/c/23) (the 2023 revision of the C standard) you can also use the [`auto`](https://en.cppreference.com/w/c/language/auto) keyword to have the compiler infer the type of a variable from its initializer, similar to languages like Go or TypeScript.
+
+# Number Types
+
+Python has `int` and `float` numeric types, and JavaScript has... `number`. But C has a _lot_ [more options](https://en.cppreference.com/w/c/language/arithmetic_types):
+
+- **[Signed](https://en.wikipedia.org/wiki/Signedness) integers** (no decimal)
+    - `short` (at least 16 bits)
+    - `int` (at least 16 bits, usually 32)
+    - `long` (at least 32 bits)
+    - `long long` (at least 64 bits)
+- **Unsigned integers** (non-negative numbers/no decimal)
+    - `unsigned short` (at least 16 bits)
+    - `unsigned int` (at least 16 bits, usually 32)
+    - `unsigned long` (at least 32 bits)
+    - `unsigned long long` (at least 64 bits)
+- **Floating point numbers** (decimal)
+    - `float` (usually 32 bits, about 7 significant digits)
+    - `double` (usually 64 bits, about 15 significant digits)
+    - `long double` (at least as precise as `double`, size varies)
+
+Here are a few examples:
+
+```c
+int temperature = -4;
+double price = 14.4;
+long long lanes_killstreak = 9'223'372'036'854'775'807;
+```
+
+> [!TIP] Since C23, you can use `'` (single-quote) as a [digit separator](https://en.cppreference.com/w/c/language/integer_constant) to keep big numbers readable. The compiler ignores them, so `1'000'000` is the same as `1000000`.
+
+Why not just "signed", "unsigned", and "floating point"? Well, all these additional subtypes give you control over _how much memory_ your value takes up.
+
+A `long long` stores at least `64` bits, so it can hold a massive number like `9,223,372,036,854,775,807`, but a `short` typically can only store `16` bits, so it can hold values up to `32,767`.
+
+## Which Type Should I Use?
+
+Unless you have a specific reason to pick something else, the "default" types work well in most cases:
+
+- `int` for ([signed](https://en.wikipedia.org/wiki/Signedness)) whole numbers
+- `double` for (signed) decimal numbers
+
+> [!TIP] Avoid using unsigned (non-negative) types unless you have a specific (usually performance or spec-related) reason.
+
+# Implicit Conversions
+
+C will automatically [convert](https://en.cppreference.com/w/c/language/conversion) a value to fit whatever type you assign it to, even if information can get lost along the way:
+
+```c
+double weight = 192.9;
+int whole_weight = weight;
+// 192
+```
+
+This is called a "narrowing" conversion, because a `double` can hold more information than an `int`, so to fit it into an `int`, the decimal part is lost. This is a _very_ common source of bugs in C.
+
+However, converting to a type that can hold every value of the original (like `int` to `double`) is a _widening_ conversion, and it's safe:
+
+```c
+int age = 42;
+double precise_age = age;
+// 42.000000
+```
+
+Narrowing issues don't just happen with decimals, though. For example, when one unsigned integer doesn't fit into a _smaller_ type, it wraps around:
+
+```c
+unsigned int steps = 70000;
+unsigned short short_steps = steps;
+// 4464
+```
+
+An `unsigned short` (usually 16 bits) can only hold values up to `65535`, so `70000` wraps around like this when converted to the smaller type:
+
+```text
+70000 - 65536 = 4464
+```
+# Literals
+
+A [literal](https://en.wikipedia.org/wiki/Literal_\(computer_programming\)) is a value written directly in your code, like:
+
+- `42` (an `int`)
+- `3.14` (a `double`)
+- `'y'` (a character literal with type `int` in C)
+
+We can also add a [suffix](https://en.cppreference.com/w/c/language/integer_constant) to a literal to _change_ its type:
+
+- `42u` (an `unsigned int`)
+- `42l` (a `long`)
+- `42ll` (a `long long`)
+- `3.14f` (a `float`)
+
+You can even combine them! For example, `42ull` is an `unsigned long long`.
+
+> [!TIP] You can also use uppercase, like `42ULL`. Most people prefer to use an uppercase `L`, because a lowercase `l` looks a lot like a `1`.
+
+The literal's type and the variable's type aren't always the same:
+
+```c
+float account_balance = 3.5;
+```
+
+Here, `account_balance` is a `float`. A floating-point literal like `3.5` defaults to double, no matter how many digits follow the decimal point. The assignment converts it. Writing `3.5f` makes the literal itself a `float`.
+
 ## Strings
 - C doesn't have a built-in string type
 - C strings are instead arrays of char
