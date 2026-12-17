@@ -14,7 +14,16 @@
         "pdfs": true,
         "otherTypes": false
       },
-      "remoteActivity": []
+      "remoteActivity": [
+        {
+          "guid": "15716854-e7e8-47f8-9031-0a62880ad8a8",
+          "timestamp": 1797417654776
+        },
+        {
+          "guid": "2230a619-0323-4d32-9de0-778aaa4ec92d",
+          "timestamp": 1797417653582
+        }
+      ]
     }
   ],
   "endpoints": {},

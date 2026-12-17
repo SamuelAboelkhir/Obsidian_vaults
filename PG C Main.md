@@ -200,43 +200,200 @@ float account_balance = 3.5;
 
 Here, `account_balance` is a `float`. A floating-point literal like `3.5` defaults to double, no matter how many digits follow the decimal point. The assignment converts it. Writing `3.5f` makes the literal itself a `float`.
 
-## Strings
-- C doesn't have a built-in string type
-- C strings are instead arrays of char
-```C
-char *msg_from_dax = "You still have 0 users";
+# Hex and Binary Literals
 
-//or
+Integer literals don't have to be written in decimal (base 10 "normal" numbers):
 
-#include <stdio.h>
-
-int main() {
- char *will_never_hear_again =
-      "Hey TJ, when is the memory course in C gonna be done?";
-
-  // don't touch below this line
-  printf("%s\n", will_never_hear_again);
-  return 0;
-}
+```c
+int max_byte_hex = 0xFF;
+// 255
+int max_byte_bin = 0b1111'1111;
+// 255
 ```
-## Printing Variables
-- In C, to do string interpolation, we have to specify the format the variable will be printed in
-- For that we have to use specific format specifiers [[PG C Cheat Sheet#Format Specifiers]]
-```C
-#include <stdio.h>
 
-int main() {
-  int sneklang_default_max_threads = 8;
-  char sneklang_default_perms = 'r';
-  float sneklang_default_pi = 3.141592;
-  char *sneklang_title = "Sneklang";
-  // don't touch above this line
+- `0x` specifies a [hexadecimal](https://en.wikipedia.org/wiki/Hexadecimal) (base 16) literal
+- `0b` specifies a [binary](https://en.wikipedia.org/wiki/Binary_number) (base 2) literal, and is new in [C23](https://en.cppreference.com/w/c/language/integer_constant)
 
-  printf("Default max threads: %d\nCustom perms: %c\nConstant pi value: %f\nSneklang title: %s \n", sneklang_default_max_threads, sneklang_default_perms, sneklang_default_pi, sneklang_title);
+Each hex digit represents exactly 4 bits, so two hex digits (like `FF`) represent one byte. That makes hex a _much_ more compact way to write out bits than binary. You'll _usually_ see hex used to represent whole _bytes_, and binary used to represent individual _bits_.
 
-  return 0;
-}
+Hex is used _constantly_ in C, especially for things like colors, memory addresses, and individual bytes.
+
+> [!WARNING] A leading `0` makes a literal [octal](https://en.wikipedia.org/wiki/Octal) (base 8). So `01234` isn't `1234`! It's `668`... don't pad your numbers with zeros!
+
+# Printing Variables
+
+In C, we can specify _how_ we want particular values to be printed using "format specifiers". Common [format specifiers](https://cplusplus.com/reference/cstdio/printf/#:~:text=Parameters-,format,-C%20string%20that) (also at [[PG C Cheat Sheet#Format Specifiers]]) are:
+
+- `%d` – integer (the `d` stands for "decimal")
+- `%c` – character
+- `%f` – floating point number
+- `%s` – string (`char *`)
+
+```c
+printf("Next stop: %s. Arrival in %d minutes.\n", station_name, minutes_left);
 ```
+
+`%f` works for both `float` and `double` values.
+
+## More Specifiers
+
+The bigger number types need their own specifiers. An `l` means `long`, and `ll` means `long long`:
+
+- `%ld` – `long`
+- `%lld` – `long long`
+- `%u` – `unsigned int` (and `%lu` and `%llu` for the bigger unsigned types)
+- `%x` – an unsigned integer in [hexadecimal](https://en.wikipedia.org/wiki/Hexadecimal)
+- `%%` – a literal `%` sign (the first `%` is an escape character)
+
+```c
+long long views = 9'000'000'000;
+printf("Views: %lld\n", views);
+// Views: 9000000000
+
+unsigned int skip_percent = 87;
+printf("%u%% skipped the ad\n", skip_percent);
+// 87% skipped the ad
+
+float rating = 4.75f;
+printf("Rated %f out of 5\n", rating);
+// Rated 4.750000 out of 5
+```
+
+> [!WARNING] If the specifier doesn't match the type of the value, it's _undefined behavior_ (more on that at the end of this chapter). Luckily, compilers _usually_ warn you about mismatches.
+
+> [!WARNING] The `print()` function in Python automatically adds a [newline character](https://en.wikipedia.org/wiki/Newline) (`\n`) at the end of the string. In C, we _need_ to add it manually.
+
+# Precision
+
+By default, `%f` prints 6 decimal places, but we can use a `.` and a number between the `%` and the `f` to change the [precision](https://en.cppreference.com/w/c/io/fprintf):
+
+```c
+double price = 4.5;
+printf("$%f\n", price);
+// $4.500000
+printf("$%.2f\n", price);
+// $4.50
+```
+
+`printf` _rounds_ to the precision you ask for:
+
+```c
+double rating = 4.867;
+printf("%.1f stars\n", rating);
+// 4.9 stars
+printf("%.0f stars\n", rating);
+// 5 stars
+```
+
+Precision using the `%f` syntax only changes how the number is _printed_. The value stored in the `rating` variable stays `4.867`.
+
+# Type Sizes
+
+In C, the "size" (in memory) of a type is not guaranteed to be the same on all systems. It depends on the system's architecture and the compiler you're using. For example, a `long` is 8 bytes on 64-bit Linux and macOS, but only 4 bytes on 64-bit Windows.
+
+## Basic C Types and Sizes
+
+- **`char`**
+    - Size: **1 byte** (always)
+    - Represents: Single character.
+- **`int`**
+    - Size: **4 bytes** (on most modern systems)
+    - Represents: Integer.
+- **`float`**
+    - Size: **4 bytes** (on most modern systems)
+    - Represents: [Single-precision](https://en.wikipedia.org/wiki/Single-precision_floating-point_format) floating-point number.
+- **`double`**
+    - Size: **8 bytes** (on most modern systems)
+    - Represents: [Double-precision](https://en.wikipedia.org/wiki/Double-precision_floating-point_format) floating-point number.
+## Sizeof
+
+C gives us a way to check the size of a type or a variable: [`sizeof`](https://en.cppreference.com/w/c/language/sizeof).
+
+You can use `sizeof` like a function (technically it's a [unary operator](https://en.wikipedia.org/wiki/Unary_operation), but that distinction is mostly just useful for winning _super important_ internet arguments).
+
+```c
+printf("int: %zu bytes\n", sizeof(int));
+printf("double: %zu bytes\n", sizeof(double));
+// int: 4 bytes
+// double: 8 bytes
+```
+
+`sizeof` returns a [`size_t`](https://en.cppreference.com/w/c/types/size_t). It's an unsigned integer type that's big enough to hold the size of any object, and you print it using the [`%zu`](https://en.cppreference.com/w/c/io/fprintf) format specifier.
+
+# Fixed-Width Integers
+
+An `int` is only guaranteed to be _at least_ 16 bits on all systems... but sometimes "at least" isn't good enough. When you need an exact size (like for a file format, a network protocol, or super-specific hardware), modern C code uses the [fixed-width integer types](https://en.cppreference.com/w/c/types/integer) from the `<stdint.h>` library:
+
+- **Signed integers**
+    - `int8_t`
+    - `int16_t`
+    - `int32_t`
+    - `int64_t`
+- **Unsigned integers**
+    - `uint8_t`
+    - `uint16_t`
+    - `uint32_t`
+    - `uint64_t`
+
+The number is the exact number of bits, the `u` means unsigned, and the `_t` is just a naming convention for types.
+
+```c
+#include <stdint.h>
+
+uint8_t red = 255;
+int32_t elevation_meters = -413;
+int64_t world_population = 8'100'000'000;
+```
+
+You'll see these _everywhere_ in modern C, especially `uint8_t`, which is the go-to type for a raw byte.
+
+# Floating Point Numbers
+
+Floating point numbers are [_approximations_](https://en.wikipedia.org/wiki/IEEE_754). A `float` or `double` stores a number in binary using a fixed number of bits, so most decimal values can't be stored _exactly_.
+
+```c
+double tip_percent = 0.1;
+printf("%f\n", tip_percent);
+// 0.100000
+printf("%.20f\n", tip_percent);
+// 0.10000000000000000555
+```
+
+By default, `%f` prints 6 decimal places, which hides the storage "error". Printing `20` decimal places shows that `0.1` actually gets stored as an _approximation in binary_... close, but not exact.
+
+## Float vs. Double
+
+The C standard doesn't set minimum sizes for floating point types, only minimum _precision_. For example:
+
+```c
+float population_f = 123456789.0f;
+printf("%f\n", population_f);
+// 123456792.000000 (gasp!)
+
+double population_d = 123456789.0;
+printf("%f\n", population_d);
+// 123456789.000000
+```
+
+A typical `float` only has about 7 [significant digits](https://en.wikipedia.org/wiki/Significant_figures), so `123456789` gets rounded to the nearest value it _can_ store, `123456792.0...`. A typical `double` has about 15, so the large value gets stored correctly.
+
+## Long Double
+
+The [`long double`](https://en.cppreference.com/w/c/language/arithmetic_types#Real_floating_types) is a bit of a wild card. It's the same size as a normal `double` on _some_ compile targets, but bigger on _others_. It's at least as precise as a regular `double`... but you _can't rely on it always being more precise_.
+
+
+# Strings
+
+Most programming languages these days (even compiled ones) have a built-in `string` type of some sort. C... doesn't.
+
+Instead, [C strings](https://en.cppreference.com/w/c/string/byte) are just arrays (like lists) of characters. We'll talk more about the specifics when we talk about arrays and pointers later, but for now know that this is how you get a "string" in C:
+
+```c
+char *error_message = "Task failed successfully";
+```
+
+Very (I repeat, **very**) loosely speaking, `char *` means `string`. Also note that strings require double quotes (`"`). Single quotes (`'`) create a character literal, which has type `int` in C.
+
 ## Functions
 - In C we have to specify the input and output types for functions
 ```C
@@ -286,34 +443,6 @@ if (x > 3) {
 
 if (x > 3) printf("x is greater than 3\n");
 ```
-## Type Sizes
-- In C, the "size" (in memory) of a type is not guaranteed to be the same on all systems. That's because the size of a type is dependent on the system's architecture. 
-- For example, on a 32-bit system, the size of an int is usually 4 bytes, while on a 64-bit system, the size of an int can sometimes be 8 bytes - of course, you never know until you run sizeof with the compiler you plan on using.
-- However, some types are always guaranteed to be the same. Here’s a list of the basic C data types along with their typical sizes in bytes. 
-- Note that sizes can vary based on the platform (e.g., 32-bit vs. 64-bit systems):
-### Basic C Types and Sizes:
-- char
-	- Size: 1 byte
-	- Represents: Single character.
-	- Notes: Always 1 byte, but can be signed or unsigned.
-- float
-	- Size: 4 bytes
-	- Represents: Single-precision floating-point number.
-- double
-	- Size: 8 bytes
-	- Represents: Double-precision floating-point number.
-- The actual sizes of these types can be determined using the sizeof operator in C for a specific platform, which we'll learn about next.
-```C
-#include <stdbool.h>
-#include <stdio.h>
-
-int main() {
-  // Use %zu is for printing `sizeof` result
-  printf("sizeof(char)   = %zu\n", sizeof(char));
-}
-```
-- The return type of `sizeof` is `size_t`
-- `size_t` is up to 4 bytes of 32-bit systems and 8 bytes of 64-bit systems
 ## Loops
 - Not really worth covering, as again, they're the same as any other loop
 - There is however one loop type, that I believe also exists in javascript that's interesting
