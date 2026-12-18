@@ -1047,7 +1047,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 228.1757698059082
+    "width": 228.1757698059082,
+    "collapsed": true
   },
   "right": {
     "id": "abf9a2f144801ffd",
@@ -1254,11 +1255,13 @@
     "pane-relief:focus-lock": false
   },
   "lastOpenFiles": [
+    "Excalidraw/Drawing 2025-11-29 20.06.40.excalidraw.md",
+    "CYB Web Security.md",
+    "PG C Main.md",
     "WR AS400 to ISAAC srouce codes report.md",
     "WR Projects index.md",
     "WR VA ACTIVITIES.md",
     "WR VA General Notes.md",
-    "PG C Main.md",
     "WR Compass.md",
     "_0000 Home.md",
     "Pasted image 20261211234228.png",
@@ -1266,12 +1269,10 @@
     "WR General Index.md",
     "WR Business apps.md",
     "PG Pub-Sub.md",
-    "Excalidraw/Drawing 2025-11-29 20.06.40.excalidraw.md",
     "assets/Computer sciences/Pasted image 20261209113725.png",
     "assets/Computer sciences/Pasted image 20261209113740.png",
     "assets/Computer sciences/Pasted image 20261209113804.png",
     "SC Algebra Functions & Applications.md",
-    "CYB Web Security.md",
     "SC Algebra Equations & Inequalities.md",
     "WR VA source codes analysis V1.md",
     "WR AS400 - ISAAC Data flow.md",

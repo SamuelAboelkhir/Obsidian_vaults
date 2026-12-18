@@ -381,7 +381,42 @@ A typical `float` only has about 7 [significant digits](https://en.wikipedia.org
 
 The [`long double`](https://en.cppreference.com/w/c/language/arithmetic_types#Real_floating_types) is a bit of a wild card. It's the same size as a normal `double` on _some_ compile targets, but bigger on _others_. It's at least as precise as a regular `double`... but you _can't rely on it always being more precise_.
 
+# Chars
 
+A [`char`](https://en.cppreference.com/w/c/language/arithmetic_types#Character_types) holds a single character. [Character literals](https://en.cppreference.com/w/c/language/character_constant) use single quotes, and `printf` prints them with `%c`:
+
+```c
+char piece = 'N';
+printf("Chess Piece: %c\n", piece);
+// Chess Piece: N
+```
+
+In C, a "character" is a single byte. Most systems use [ASCII](https://www.asciitable.com/) encoding, which represents 128 characters with 7 bits and is enough for the English alphabet, numbers, and some special characters (but not emojis 😭). For example:
+
+|Character|Binary|Decimal|
+|---|---|---|
+|`0`|`00110000`|`48`|
+|`1`|`00110001`|`49`|
+|...|...|...|
+|`T`|`01010100`|`84`|
+|`U`|`01010101`|`85`|
+|`V`|`01010110`|`86`|
+|...|...|...|
+|`a`|`01100001`|`97`|
+|`b`|`01100010`|`98`|
+|...|...|...|
+|`~`|`01111110`|`126`|
+|DEL|`01111111`|`127`|
+
+Print a `char` with the `%d` format specifier and you'll see the byte as a number:
+
+```c
+char piece = 'N';
+printf("Chess Piece: %c\n", piece);
+// Chess Piece: N
+printf("ASCII code: %d\n", piece);
+// ASCII code: 78
+```
 # Strings
 
 Most programming languages these days (even compiled ones) have a built-in `string` type of some sort. C... doesn't.
@@ -394,7 +429,227 @@ char *error_message = "Task failed successfully";
 
 Very (I repeat, **very**) loosely speaking, `char *` means `string`. Also note that strings require double quotes (`"`). Single quotes (`'`) create a character literal, which has type `int` in C.
 
-## Functions
+# Booleans
+
+A boolean (or [`bool`](https://en.cppreference.com/w/c/language/arithmetic_types#Boolean_type)) can only have one of two values: `true` or `false`.
+
+```c
+bool is_logged_in = true;
+bool has_permission = false;
+```
+
+In [C23](https://en.cppreference.com/w/c/23), `bool`, `true`, and `false` are built into the language. Older C code has to `#include` [`<stdbool.h>`](https://en.cppreference.com/w/c/types/boolean) to use them (and even older code just uses `int`s instead).
+
+## Booleans Are Numbers
+
+Under the hood, `true` is `1` and `false` is `0`. There's no format specifier for booleans, so `printf` prints them as integers with `%d`:
+
+```c
+bool is_logged_in = true;
+printf("Logged In: %d\n", is_logged_in);
+// Logged In: 1
+```
+
+# Uninitialized Variables
+
+To change a variable's value, you just [assign](https://en.cppreference.com/w/c/language/operator_assignment) to it again, no need to re-declare the type:
+
+```c
+int lives = 3;
+lives = 2;
+```
+
+You can also declare a variable _without_ a value, and assign one later:
+
+```c
+int high_score;
+high_score = 9001;
+```
+
+But be careful! C [doesn't give ordinary local variables a default value](https://en.cppreference.com/w/c/language/initialization). So this code:
+
+```c
+int high_score;
+```
+
+creates a new `high_score` integer variable with an _indeterminate_ value. Reading it before assigning a value is _undefined behavior_. You can't even rely on getting some random integer back. Assign a value before using it.
+
+> [!TIP] As a general rule, initialize your variables when you declare them! Even if it's just to `0`. At least then when you're debugging, you know what to expect.
+
+# Constants
+
+Sometimes you want a value that _can't_ change. That's what the [`const` type qualifier](https://en.cppreference.com/w/c/language/const) is for.
+
+```c
+int main() {
+    const int speed_limit = 65;
+    speed_limit = 70; // error
+}
+```
+
+The `const` qualifier prevents reassignment after initialization. An ordinary variable can still change:
+
+```c
+const int speed_limit = 65;
+int current_speed = 55;
+current_speed = 60;
+```
+
+# Undefined Behavior
+
+C doesn't just have one "official" compiler. It's defined by a [specification](https://www.open-std.org/jtc1/sc22/wg14/) called "the C standard". [Clang](https://clang.llvm.org/), [GCC](https://gcc.gnu.org/), and [Microsoft's compiler](https://learn.microsoft.com/en-us/cpp/build/reference/compiling-a-c-cpp-program) are all separate _implementations_ of the spec.
+
+For most code, the spec says _exactly_ what should happen. So all the compilers do the same thing. But for some operations, it intentionally says nothing at all. That's [undefined behavior](https://en.cppreference.com/w/c/language/behavior) (or "UB"). If your program does something undefined, the standard makes _no promises_ about what you can expect to happen. Your program might:
+
+- Print garbage
+- Crash
+- Work today, then break when you change compilers next year
+
+## Why Would a Language Do That?
+
+Speed! The compiler is allowed to assume your program _never does anything undefined_, and that means it can optimize your code based on that assumption. C doesn't have to check for mistakes at runtime, which is a big part of why it's so _fast_.
+
+Unfortunately, when your code _does_ do something undefined, the optimizer's assumptions are wrong, which can result in _very unfortunate bugs_.
+
+> [!INFO] Don't confuse undefined behavior with _implementation-defined_ behavior, like the size of an `int`. The standard lets each compiler choose an `int`'s size, but the compiler _has_ to pick one, document it, and use it.
+
+# Math Operators
+
+All the usual [arithmetic operators](https://en.cppreference.com/w/c/language/operator_arithmetic) you'd expect exist in C:
+
+```c
+1 + 1; // 2
+1 - 1; // 0
+2 * 2; // 4
+4 / 2; // 2
+```
+
+C follows the same order of operations you learned in math class: multiplication and division first, then addition and subtraction. For example, `2 + 3 * 4` is `14`. If you want the addition to happen first, wrap it in parentheses: `(2 + 3) * 4` is `20`.
+
+## Compound Assignment Operators
+
+If you're coming from Python, the [compound assignment operators](https://en.cppreference.com/w/c/language/operator_assignment) are also the same:
+
+```c
+int dalmatians = 99;
+dalmatians += 2;
+// 101
+dalmatians -= 1;
+// 100
+dalmatians *= 2;
+// 200
+dalmatians /= 4;
+// 50
+```
+
+They're shorthand for doing the math and assigning the result back to the same variable. `dalmatians += 2` is the same as `dalmatians = dalmatians + 2`.
+
+## Increment and Decrement
+
+The [increment and decrement operators](https://en.cppreference.com/w/c/language/operator_incdec) add or subtract `1`, and come in two forms, "postfix" and "prefix":
+
+```c
+int too_many_clowns = 2;
+too_many_clowns--; // postfix
+// 1
+--too_many_clowns; // prefix
+// 0
+```
+
+The difference is that postfix returns the original value _before_ the increment or decrement, for example:
+
+```c
+int universe = 50;
+int origin = universe++;
+// origin is 50, universe is 51
+```
+
+Where prefix gives you the updated value:
+
+```c
+int universe = 50;
+int destination = ++universe;
+// destination is 51, universe is 51
+```
+
+I generally avoid prefix operators. If I want to increment a variable but keep the original value, I do that in two steps. Postfix is more common.
+
+The name of C++ is a bit of a joke by its creator. It's meant to be "incremented C" or "better C".
+
+# Integer Division
+
+When you divide two integers in C, the result is _also_ an integer. The decimal part is just... thrown away.
+
+```c
+int pizzas = 7;
+int people = 2;
+int pizzas_each = pizzas / people;
+printf("%d\n", pizzas_each);
+// 3
+```
+
+`7 / 2` is `3.5`, but C [truncates](https://en.cppreference.com/w/c/language/operator_arithmetic#Division) the result toward zero, so you get `3`. It doesn't round, it chops: `-7 / 2` is `-3`, not `-4`.
+
+If you want a decimal result, at least one of the numbers you're dividing needs to be a floating point number:
+
+```c
+double pizzas_each = 7.0 / 2;
+// 3.500000
+```
+
+> [!TIP] If you're coming from Python, C's `/` on integers is _almost_ like Python's `//`, but Python's `//` rounds _down_ instead of toward zero: `-7 // 2` is `-4` in Python.
+
+# Modulo
+
+The [modulo](https://en.wikipedia.org/wiki/Modulo) operator (`%`) returns the remainder of an integer division:
+
+```c
+int eggs = 14;
+int leftover_eggs = eggs % 12;
+printf("%d\n", leftover_eggs);
+// 2
+```
+
+`12` goes into `14` once, with `2` _remaining_. It's a percent sign, but it has nothing to do with percentages!
+
+Modulo is handy for checking if a number is even, since even numbers leave a remainder of `0` when divided by `2`:
+
+```c
+int even = 42;
+printf("%d\n", even % 2);
+// 0
+
+int odd = 43;
+printf("%d\n", odd % 2);
+// 1
+```
+
+> [!WARNING] In C, the [remainder](https://en.cppreference.com/w/c/language/operator_arithmetic#Remainder) takes the sign of the left number, so `-7 % 3` is `-1`, where in Python it would be `2`.
+
+# Mixed-Type Arithmetic
+
+When a math operation mixes types, C [converts](https://en.cppreference.com/w/c/language/conversion#Usual_arithmetic_conversions) the "smaller" type to the "larger" one before doing the math. For example, an `int` and a `double` become two `double`s:
+
+```c
+int miles = 3;
+double hours = 2.5;
+double mph = miles / hours;
+printf("%.2f\n", mph);
+// 1.20
+```
+
+Types smaller than an `int` (like `char` and `short`) are always [promoted](https://en.cppreference.com/w/c/language/conversion#Integer_promotions) to `int` first. That's why this code:
+
+```c
+char letter = 'a';
+int next_letter = letter + 1;
+printf("%d\n", next_letter);
+// 98
+```
+
+promotes `letter` to an `int` when we add `1` to it (`a` has an ASCII value of `97`, which is why it results in `98`).
+
+# Functions
 - In C we have to specify the input and output types for functions
 ```C
 float add(int x, int y) {
@@ -411,25 +666,6 @@ void print_integer(int x) {
     printf("this is an int: %d", x);
 }
 ```
-## Math Operators
-- C has all of the usual math operators
-	- `+`
-	- `-`
-	- `*`
-	- `/`
-- It also offers two other operators
-	- `x++`: `+=1`
-	- `x--`: `-=1`
-- This is where C++ came from, it's the incremented version of C, or better C
-- Both of the `++` and `--` operators can postfix or prefix a variable
-```C
-int a = 5;
-int b = a++; // b is assigned 5, then a becomes 6
-
-int a = 5;
-int b = ++a; // a becomes 6, then b is assigned 6
-```
-- Postfix is the most common way of using the increment/decrement operators
 ## If Statements
 - Nothing ground breaking, C was the originator of the if statement syntax used in other languages that use this same syntax like javascript
 ```C
